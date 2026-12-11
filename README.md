@@ -10,6 +10,7 @@
 - [LLD Problems](#lld-problems)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
+- [Progress Tracker](#progress-tracker)
 - [How to Study](#how-to-study)
 
 ## About
@@ -232,7 +233,10 @@ LLD/
 │   ├── SocialAndContent/
 │   ├── Security/
 │   └── Concurrency/
-└── Templates/
+├── Templates/
+├── Diagrams/
+├── UmlArrows.md
+└── LLD-Prep-Tracker.html
 ```
 
 ## Getting Started
@@ -253,6 +257,13 @@ javac Violation.java Refactored.java
 java Violation
 java Refactored
 ```
+
+## Progress Tracker
+
+[`LLD-Prep-Tracker.html`](LLD-Prep-Tracker.html) is a single-page checklist to track your progress through the problems. Open the file in any browser. It needs no install and no server.
+
+- Your progress is saved in your browser (`localStorage`), so it stays on your machine and is not stored in the repo.
+- It loads two fonts from Google Fonts. Without internet it still works and uses your system fonts.
 
 ## How to Study
 
