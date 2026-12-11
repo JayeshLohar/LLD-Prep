@@ -29,7 +29,7 @@ Without the pattern, the same long code is copied in many places, and each clien
 ![Facade class structure](Diagrams/ClassStructure.png)
 - Blue is the client, orange is the facade and green are the subsystem classes. The client makes one call to `OrderFacade`, and the facade calls the four services in the right order.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Facade (`OrderFacade`)**

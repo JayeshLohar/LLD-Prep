@@ -21,23 +21,41 @@ Every pattern has a class diagram in its `Diagrams/` folder. This page explains 
 ## Each one in code
 
 **Inheritance:** solid line, hollow triangle
+
+![Inheritance](Diagrams/Inheritance.png)
 ```java
 public class EmailService extends NotificationService { }
 ```
 
 **Implementation:** dashed line, hollow triangle
+
+![Implementation](Diagrams/Implementation.png)
 ```java
 public class EmailNotification implements Notification { }
 ```
 
 **Association (has a):** solid line, plain arrow
+
+![Association](Diagrams/Association.png)
 ```java
 public class RemoteControl {
     private final Device device;     // stored in a field
 }
 ```
 
-**Composition (owns):** solid line, filled diamond
+**Aggregation (has a, weak):** solid line, hollow diamond at the whole
+
+![Aggregation](Diagrams/Aggregation.png)
+```java
+public class Team {
+    private final List<Player> players;   // given from outside, players live on without the team
+    public Team(List<Player> players) { this.players = players; }
+}
+```
+
+**Composition (owns):** solid line, filled diamond at the whole
+
+![Composition](Diagrams/Composition.png)
 ```java
 public class Folder {
     private final List<FileSystemItem> children = new ArrayList<>();   // the folder owns its children
@@ -45,6 +63,8 @@ public class Folder {
 ```
 
 **Dependency (uses):** dashed line, open arrow
+
+![Dependency](Diagrams/Dependency.png)
 ```java
 public class EmailService {
     public Notification createNotification() {

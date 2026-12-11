@@ -29,7 +29,7 @@ Without the pattern, the translation code (rupees to paise, result types) would 
 ![Adapter class structure](Diagrams/ClassStructure.png)
 - Blue is the client, orange is the target interface and the adapters, and green are the third-party SDKs. The client talks only to `PaymentProcessor`. Each adapter translates the call for its own SDK.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Target (`PaymentProcessor`)**

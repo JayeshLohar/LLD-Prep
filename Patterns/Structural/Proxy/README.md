@@ -24,7 +24,7 @@ Later, the company wants to log every request. You write one more class with the
 ![Proxy class structure](Diagrams/ClassStructure.png)
 - Blue is the client, orange is the shared interface, green is the real object and purple is the proxy. Both the real object and the proxy follow `ReportService`, so the client cannot tell them apart. The proxy forwards the call to the real object when it decides to.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Subject (`ReportService`)**

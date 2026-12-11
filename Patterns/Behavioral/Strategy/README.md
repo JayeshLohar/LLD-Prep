@@ -23,7 +23,7 @@ Later, the shop adds "pickup from store". You write one new class, `PickupShippi
 ![Strategy class structure](Diagrams/ClassStructure.png)
 - Orange is the strategy interface, green are the concrete strategies and blue is the context. `Order` holds a `ShippingStrategy`, and each concrete strategy implements it.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Strategy (`ShippingStrategy`)**

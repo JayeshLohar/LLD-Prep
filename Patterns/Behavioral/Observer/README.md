@@ -23,7 +23,7 @@ Later, the company adds a `DashboardWidget`. You write one new class that implem
 ![Observer class structure](Diagrams/ClassStructure.png)
 - Orange are the two interfaces, blue is the concrete subject and green are the concrete observers. `Stock` holds a list of `PriceObserver` and calls each one when it changes.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Subject (`Subject`)**

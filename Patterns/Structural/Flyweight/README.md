@@ -23,7 +23,7 @@ Later, the game adds Birch trees. You only add a new kind of tree, and the facto
 ![Flyweight class structure](Diagrams/ClassStructure.png)
 - Blue is the client, green is the context (the unique data) and orange is the flyweight and its factory (the shared data). A `Tree` keeps only its position and points to a shared `TreeType`. The factory creates each `TreeType` once and gives it out again and again.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Flyweight (`TreeType`)**

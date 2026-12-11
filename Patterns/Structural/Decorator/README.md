@@ -25,7 +25,7 @@ Without the pattern, you would need a subclass for every mix (`EmailAndSmsNotifi
 ![Decorator class structure](Diagrams/ClassStructure.png)
 - Orange is the shared interface, blue is the basic object and green are the decorators. Every decorator is a `Notifier` and also holds a `Notifier`, so a decorator can wrap the basic object or another decorator.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Component (`Notifier`)**

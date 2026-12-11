@@ -25,7 +25,7 @@ Without the pattern, every team would call `new Document(...)` and repeat all th
 ![Prototype class structure](Diagrams/ClassStructure.png)
 - Blue is the client, orange is the registry and green are the prototypes. The client asks the registry for a name, and the registry returns a copy of the stored prototype. `Style` also implements `Prototype<Style>` (not drawn, to keep the picture clear).
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Prototype (`Prototype<T>`)**

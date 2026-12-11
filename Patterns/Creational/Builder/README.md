@@ -27,7 +27,7 @@ Later, you want a reminder on each event. You add one `reminder(...)` method to 
 ![Builder class structure](Diagrams/ClassStructure.png)
 - Blue is the client, orange is the builder and green is the product. The client sets the values on the builder, then calls `build()`, which checks them and returns the finished product.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Product (`CalendarEvent`)**

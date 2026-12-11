@@ -25,7 +25,7 @@ Without the pattern, that sending code would have a conditional check for every 
 ![Factory Method class structure](Diagrams/ClassStructure.png)
 - Blue boxes are creators, green boxes are products. Each concrete creator overrides `createNotification()` and returns its own product.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Product (`Notification`)**

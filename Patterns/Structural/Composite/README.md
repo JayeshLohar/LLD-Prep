@@ -25,7 +25,7 @@ Without the pattern, the client would use a conditional to check whether each it
 ![Composite class structure](Diagrams/ClassStructure.png)
 - Orange is the shared interface, blue is the single item (leaf) and green is the group (composite). The group holds a list of the shared interface type, so its children can be leaves or other groups.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Component (`FileSystemItem`)**

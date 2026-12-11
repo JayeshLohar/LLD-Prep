@@ -23,7 +23,7 @@ Later, the company adds a "high contrast" theme. You write `HighContrastButton`,
 ![Abstract Factory class structure](Diagrams/ClassStructure.png)
 - Blue boxes are factories, green boxes are products. Each concrete factory makes one full family, and the client only talks to `UiFactory`, `Button` and `Checkbox`.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Abstract factory (`UiFactory`)**

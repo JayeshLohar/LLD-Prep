@@ -17,7 +17,7 @@ A short everyday story built around the code in `Example/`. Use the real class n
 ![{{name}} class structure](Diagrams/ClassStructure.png)
 - One line on what the colours mean.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Name (`ClassName`)**

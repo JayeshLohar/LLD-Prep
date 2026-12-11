@@ -42,7 +42,7 @@ Each principle has a short explanation, a `Violation.java` that shows the proble
 
 Each pattern has an explanation, a runnable example and a class diagram.
 
-Not sure what an arrow in a diagram means? See [How to read the UML arrows](Patterns/UmlArrows.md).
+Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlArrows.md).
 
 <details>
 <summary><b>Creational</b>: How objects are created</summary>

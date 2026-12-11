@@ -27,7 +27,7 @@ Later, the shop adds a `Speaker`. You write one new class, `Speaker`, and every 
 ![Bridge class structure](Diagrams/ClassStructure.png)
 - Blue is the abstraction side and green is the implementation side. `RemoteControl` holds a `Device` (the bridge) and sends the work to it. Remotes and devices can each get new classes without touching the other side.
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 ## Components
 1. **Abstraction (`RemoteControl`)**

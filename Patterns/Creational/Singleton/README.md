@@ -24,7 +24,7 @@ Later, you add a new setting, for example a timeout. You add one field to `AppCo
 ## Structure
 ![Singleton class structure](Diagrams/ClassStructure.png)
 
-How to read the arrows: see [UML arrows](../../UmlArrows.md).
+How to read the arrows: see [UML arrows](../../../UmlArrows.md).
 
 This picture shows what happens when two threads (two lines of work running at the same time) call `getInstance()`:
 
