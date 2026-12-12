@@ -106,6 +106,13 @@ mediator.notify(this, "clicked");
 - **Hidden flow.** To see who talks to whom, you must read the mediator, not the colleagues.
 - Do not confuse it with Observer: Observer is one subject telling many listeners, while Mediator coordinates two-way talk between many objects.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | Each `User` also holds the routing rules: who gets a message, and who is skipped. | `User` only sends and receives. `ChatRoom` is the one place with the routing rules. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | Each `User` holds references to the other concrete `User` objects, so every user is tied to every other user. | A `User` depends only on the `ChatMediator` interface. It never sees the other users. |
+
 ## Key notes
 - **The key line:** "objects do not talk to each other, they talk to the mediator".
 - **Look-alikes:** Observer is a one-way broadcast from one subject, and the observers do not know each other either. Mediator is the central point for two-way talk among many. Facade simplifies access to a subsystem, but the subsystem does not know the facade. In Mediator, the colleagues do know the mediator.

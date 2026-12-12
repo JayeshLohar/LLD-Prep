@@ -118,6 +118,14 @@ private class EditorSnapshot implements Snapshot {
 - **Hidden cost for the caretaker.** It cannot see how big a snapshot is, so it cannot decide well what to drop.
 - Do not confuse it with Command: Memento saves the state to return to, while Command saves the action and its `undo()`.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | The undo code is either inside `TextEditor` (mixing editing with history), or outside it, reading the editor's private state. | `TextEditor` only creates and restores a snapshot. `History` only keeps the snapshots. Neither does the other's job. |
+
+The main thing Memento protects is **encapsulation**: without it you must make `text` public, or let other classes read it. That is not one of the principles in this repo, so it is not in the table. The row above is the closest match, and it is a judgement call.
+
 ## Key notes
 - **The key line:** "the object saves its own state in a sealed box, and someone else keeps the box".
 - **Look-alikes:** Command can also give undo, by reversing the action. Memento undoes by restoring a saved state, which is better when the action is hard to reverse. They are often used together. Prototype also copies an object, but to create a new one, not to go back.

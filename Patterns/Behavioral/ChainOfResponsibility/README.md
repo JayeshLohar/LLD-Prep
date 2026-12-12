@@ -114,6 +114,13 @@ public void handle(Request request) {
 - **The order matters.** The same handlers in a different order can give a different result, so keep the setup in one place.
 - **Cycles.** If a handler is linked back to an earlier one, the request loops forever.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A new approval level (a `Vp`) means editing the one big `if / else` that holds all the limits. | Write one `Vp` class and add it to the chain after `Director`. The other handlers stay the same. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | One method knows every limit and every approver, so it changes for every rule. | Each handler (`TeamLead`, `Manager`, `Director`) knows only its own limit. |
+
 ## Key notes
 - **The key line:** "each handler either handles the request or passes it to the next one".
 - **Look-alikes:** Decorator also wraps and delegates, but it always calls the wrapped object and adds behavior, while a handler may stop the chain. Command turns a request into an object, while Chain Of Responsibility decides who handles it. Composite is often used to build the chain structure.

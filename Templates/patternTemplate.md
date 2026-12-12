@@ -57,6 +57,13 @@ Output:
 ## Limitations
 -
 
+## Design principles: what breaks without it
+What goes wrong if you do not use the pattern, and which principle from [`Principles/`](../../../Principles/) it protects. Use the real class names from the example. Only list principles that really apply, usually 2 to 4. Do not force one in.
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| e.g. Open/Closed (OCP) | (what you must edit when something new is added) | (what you write instead) |
+
 ## Key notes
 -
 

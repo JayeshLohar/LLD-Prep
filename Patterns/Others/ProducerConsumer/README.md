@@ -131,6 +131,15 @@ public class OrderBuffer {
 - **Hard to debug.** Bugs depend on timing, so they may show up only sometimes.
 - **Lost work on a crash.** An in-memory queue is gone when the program stops. Use a message broker if work must survive.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `Producer` would also have to know how orders are processed and when the other side is ready, so it would call `Consumer` directly or manage its own `wait()` and `notify()`. | `Producer` only creates orders and `Consumer` only handles them. The queue does the waiting. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A second consumer, or a different producer, means editing the code that calls it. | You start a second `Consumer` on the same queue. `Producer` and the queue do not change. |
+
+This pattern is mainly about safe, loosely coupled work between threads, not about SOLID. The rows above are a side effect.
+
 ## Key notes
 - **The key line:** "producers put work in a shared queue, consumers take it out, and the queue does the waiting".
 - **Look-alikes:** Observer pushes a change to all listeners straight away, while Producer-Consumer lets each item be taken by only one consumer, later. Command is often what travels in the queue. Thread pools are a producer-consumer where the consumers are worker threads.

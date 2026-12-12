@@ -129,6 +129,13 @@ public class Reports {
 - **Easy to break the contract.** A subclass can override a step in a way the base class does not expect. Make steps `protected`, and the template `final`.
 - Do not confuse it with Strategy: Template Method changes some steps with inheritance, while Strategy swaps the whole algorithm with composition.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [DRY](../../../Principles/DryKissYagni/DRY/) | `SalesReport` and `InventoryReport` would each copy the whole flow (fetch, format, header, body, footer). A change to the header must be made in every copy. | The flow is written once in `ReportGenerator.generate()`, and the shared `printHeader()` lives there too. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A new report means copying the flow again, and any change to the flow touches every report. | A new `PayrollReport` is one small class that fills in two steps. The base class stays the same. |
+
 ## Key notes
 - **The key line:** "the base class defines the skeleton, the subclasses fill in the steps" (the Hollywood principle: "don't call us, we'll call you").
 - **Look-alikes:** Strategy swaps the entire algorithm at run time using composition. Template Method fixes the skeleton at compile time using inheritance. Factory Method is often one step inside a template method.

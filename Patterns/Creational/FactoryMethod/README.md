@@ -218,6 +218,14 @@ public class NotificationRegistry {
 - Keep the factory method simple. It should only create and return, with no heavy logic.
 - It should return the interface (`Notification`), not a concrete class. Otherwise callers get tied to it again.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | The sending code would have an `if / else` for each channel (email, SMS, push). WhatsApp means editing that code again, and every other place that builds a notification. | You write `WhatsAppNotification` and `WhatsAppService`. `NotificationService.notifyUser` is not edited. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `notifyUser` would call `new EmailNotification()` and so depend on concrete classes. | `notifyUser` depends on the `Notification` interface and calls `createNotification()`. Only the concrete services write `new`. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | One method both decides which notification to build and sends it. | Building is done by the concrete creators (`EmailService` and so on). `notifyUser` only uses the product. |
+
 ## Key notes
 - **Factory Method vs Abstract Factory:** Factory Method makes one product, using inheritance. Abstract Factory makes a family of products, using an object.
 - **Link to Template Method:** `notifyUser` is a fixed algorithm, and `createNotification` is the step the subclass fills in.

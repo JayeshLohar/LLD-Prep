@@ -163,6 +163,14 @@ public class UiKit {
 - Do not use it when the family will never change. Plain construction is simpler (YAGNI).
 - The client must receive the factory once (constructor or config). If it creates the factory with `new LightUiFactory()` itself, you lose the benefit.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | `SettingsScreen` would pick the classes with `if (theme == "dark") new DarkButton() else new LightButton()`, and the same check would be repeated wherever a button or checkbox is made. A "high contrast" theme means editing every one of those places. | You write `HighContrastButton`, `HighContrastCheckbox` and `HighContrastUiFactory`. `SettingsScreen` and the old classes are not edited. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `SettingsScreen` (the high-level code) names concrete classes such as `DarkButton` and `LightCheckbox`, so it depends on them. | `SettingsScreen` only knows `UiFactory`, `Button` and `Checkbox`. The concrete classes depend on those interfaces too. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | The screen code both draws the screen and decides which family of classes to build. | Choosing the family is the job of the factory. `SettingsScreen` only uses what it is given. |
+
 ## Key notes
 - **Factory Method vs Abstract Factory:** Factory Method makes one product with inheritance. Abstract Factory makes a family of products with an object. Abstract Factory is a group of factory methods, usually used with composition (the client holds a factory).
 - **Real-world examples:** `javax.xml.parsers.DocumentBuilderFactory` and `TransformerFactory`, UI toolkits that make widgets for Windows, macOS or Linux, database layers that give a matching `Connection`, `Command` and `Reader` for each vendor, and cross-cloud code that makes a matching storage client and queue client for each provider.

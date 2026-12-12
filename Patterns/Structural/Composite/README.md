@@ -163,6 +163,13 @@ public class Folder implements FileSystemItem {
 - **Slow totals.** The size of a big tree is calculated again on every call. Cache it if it is used often, and clear the cache when something changes.
 - Getting a child's parent needs extra code (a `parent` field). The example does not need it.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | The client would check `if (item is a File) ... else (it is a Folder)`. A new kind of item, like a `Shortcut`, means editing that check everywhere. | A new item is one class that follows `FileSystemItem`. The client and `Folder` are not edited. |
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Every client that needs a size or a print writes its own loop over folders and files. | The loop lives once, inside `Folder`. Clients just call `getSizeInKb()` or `print()`. |
+
 ## Key notes
 - **The key sentence:** "a folder is a file system item, and it also holds file system items". The composite calls the same method on each child, which is recursion (a method that calls itself on smaller parts).
 - **Look-alikes:** Decorator has the same shape, but it holds one child and adds behavior. Composite holds many children and combines results. Iterator and Visitor are often used to walk a composite tree.

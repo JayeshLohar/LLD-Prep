@@ -150,6 +150,14 @@ public class FunctionalDecorators {
 - **Hard to remove one layer** from the middle of a stack. Build the stack again instead.
 - Do not confuse it with inheritance: a decorator wraps an object at run time, it does not extend a class at compile time.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A new channel such as WhatsApp means editing `EmailNotifier`, or writing yet another combined subclass. | You write one new decorator (for example `WhatsAppDecorator`). The old classes stay as they are. |
+| [Composition over Inheritance](../../../Principles/CompositionOverInheritance/) | Using inheritance for each mix gives `EmailAndSmsNotifier`, `EmailAndSlackNotifier`, `EmailSmsAndSlackNotifier` and so on. The classes explode, and the mix is fixed when you write the code. | You wrap objects at run time: `new UrgentDecorator(new SmsDecorator(new EmailNotifier()))`. Any mix needs no new class. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | One big notifier class would hold email, SMS, Slack and the "URGENT" mark behind flags, so it changes for many reasons. | `EmailNotifier`, `SmsDecorator`, `SlackDecorator` and `UrgentDecorator` each do one thing. |
+
 ## Key notes
 - **The key line:** "a decorator is-a and has-a the same interface".
 - **Look-alikes:** Decorator adds behavior and keeps the same interface. Adapter changes the interface. Proxy keeps the same interface and controls access. Composite holds many children, while Decorator wraps exactly one.

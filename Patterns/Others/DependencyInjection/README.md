@@ -127,6 +127,16 @@ public void orderShipped(String customer, MessageSender sender) {
 - **Constructors can grow.** Many parameters often mean the class does too much (a hint to split it).
 - Do not confuse it with Dependency Inversion: DIP is the principle ("depend on interfaces"), and DI is a way to supply the object so you can follow it.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `NotificationService` writes `new EmailSender()` itself, so the service depends on a concrete class. | It depends on the `MessageSender` interface, and `Main` supplies the real object. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | Adding SMS or WhatsApp means editing `NotificationService`. | You write `SmsSender` or `WhatsAppSender` and pass it in. `NotificationService` is not edited. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | The service has two jobs: tell customers, and decide how to build its own sender. | `Main` does the wiring, and the service only sends the notification. |
+
+Without injection you also cannot put a `FakeSender` in a test, because the service always builds the real one.
+
 ## Key notes
 - **The key line:** "don't create your dependencies, receive them".
 - **Look-alikes:** Factory Method and Abstract Factory also decide which object is created, but the class asks the factory itself. With DI, the object arrives from outside. A Service Locator is the opposite: the class goes and fetches its dependency, which hides what it needs.

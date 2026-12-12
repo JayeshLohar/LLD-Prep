@@ -76,6 +76,14 @@ The basic remote turned the TV on and raised its volume from 30 to 40. The advan
 - The implementation interface should be small and about basic operations. Do not copy the abstraction's methods into it.
 - Do not use it when the two sides must know a lot about each other. Then they are not truly separate.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Composition over Inheritance](../../../Principles/CompositionOverInheritance/) | Inheritance only gives one class per pair (`BasicTvRemote`, `BasicRadioRemote`, `AdvancedTvRemote`, `AdvancedRadioRemote`). The classes multiply (2 x 2). | A remote holds a `Device`. The classes add up (2 + 2), and any remote works with any device. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | Adding a `Speaker` means writing a new class for every kind of remote, and adding a remote type means a new class for every device. | Adding `Speaker` is one new class, and every remote already works with it. |
+| [DRY](../../../Principles/DryKissYagni/DRY/) | The TV code (power, volume) would be copied into each remote-and-TV class, and the radio code into each remote-and-radio class. | `Tv` and `Radio` hold that code once, and the remotes reuse it through `Device`. |
+
 ## Key notes
 - **Real-world examples:** JDBC (your code uses `Connection` and `Statement`, and each database driver supplies the implementation). Java's `java.util.logging` and SLF4J (a logging API on one side, different logging backends on the other). GUI libraries (a `Window` abstraction with different operating-system implementations behind it). Graphics code (shapes like circle and square, drawn by different renderers like vector and raster).
 - **Bridge vs Adapter:** Adapter is used after the fact, to make two existing interfaces fit. Bridge is planned up front, so that two parts can change separately.

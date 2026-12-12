@@ -124,6 +124,15 @@ public interface Shape {
 - **Not a fit for a growing hierarchy.** It works well in one direction only: easy to add operations, hard to add element types.
 - Do not confuse it with Strategy: Strategy swaps one algorithm inside an object, while Visitor runs an operation across many different classes.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `Circle` and `Rectangle` gain `area()`, `perimeter()`, `toXml()` and so on. The shape classes mix shape data with unrelated jobs. | Each job is its own visitor (`AreaVisitor`, `PerimeterVisitor`). The shapes only hold data and `accept(...)`. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) (for new operations only) | Each new operation means opening every shape class and adding a method. | A new operation is a new visitor class, for example `XmlExportVisitor`. `Circle` and `Rectangle` are not edited. |
+
+Visitor trades one kind of change for the other. Adding a **new shape** (say `Triangle`) means adding a `visit(Triangle)` method to `ShapeVisitor` and to every visitor, so OCP does not hold on that side. Use Visitor when the shapes are stable and the operations keep changing.
+
 ## Key notes
 - **The key line:** "`accept` calls `visitor.visit(this)`, and that is how the right method is chosen: double dispatch".
 - **Look-alikes:** Strategy picks one algorithm for one object. Iterator walks a collection, and a visitor is often used with it to act on each item. Composite and Visitor work well together: a visitor walks a tree of different node types.

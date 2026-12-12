@@ -128,6 +128,15 @@ public class BlockingConnectionPool {
 - **Thread safety.** The example is single-threaded. A shared pool needs a thread-safe structure, such as a `BlockingQueue`.
 - Do not confuse it with Singleton: a Singleton is exactly one object, while a pool manages many interchangeable ones (and the pool itself is often a singleton).
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Every caller repeats the same code: create a `Connection`, set it up, close it. | `ConnectionPool` does it once, and callers only `acquire()` and `release(...)`. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | Callers also have to manage the life and the number of connections. | `ConnectionPool` owns creating, lending and limiting. Callers only use a connection. |
+
+This pattern is mainly about speed and limiting a costly resource, not about SOLID. The two rows above are a side effect.
+
 ## Key notes
 - **The key line:** "borrow, use, give back".
 - **Look-alikes:** Flyweight shares one object between many users at the same time, while Object Pool lends each object to one user at a time. Prototype copies an object to make a new one, while a pool reuses one that exists. Factory Method creates, while a pool recycles.

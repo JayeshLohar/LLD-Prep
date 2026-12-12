@@ -116,6 +116,14 @@ public interface UserRepository extends Repository<User, Integer> {
 - **Easy to misuse.** If the repository returns database objects or takes SQL strings, the storage details leak out and the benefit is lost.
 - Do not confuse it with DAO: a repository is shaped like a collection of domain objects, while a DAO is shaped like the database tables.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `UserService` holds the map (or the SQL) itself, so the business logic depends on storage details. | `UserService` depends on the `UserRepository` interface only. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `UserService` has two jobs: the user rules, and how users are stored. | Storage lives in `InMemoryUserRepository`, and the service only holds the rules. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | Moving to a database means editing `UserService`. | You write `JdbcUserRepository` and pass it in `Main`. `UserService` is not edited. |
+
 ## Key notes
 - **The key line:** "the repository looks like an in-memory collection of domain objects".
 - **Look-alikes:** DAO is closer to the database and its tables, while Repository is closer to the domain. Factory creates objects, Repository stores and finds them. Dependency Injection is usually how the service gets its repository.

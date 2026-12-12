@@ -176,6 +176,14 @@ PaymentProcessor stripeProcessor = (orderId, rupees) -> {
 - Watch for lost information. If the SDK returns more details than the target can hold, decide what to keep.
 - Converting units and formats (rupees to paise, number to text) is a common source of bugs. Test it.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `CheckoutService` would call `StripeSdk` and `PaypalSdk` directly, so the high-level checkout code depends on two concrete third-party classes. | `CheckoutService` depends only on the `PaymentProcessor` interface. The SDK details stay behind `StripeAdapter` and `PaypalAdapter`. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A third provider means editing `CheckoutService` again, for example with another `if (provider == ...)` branch. | You write one new adapter. `CheckoutService` is not edited. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | Checkout code would also do the rupees-to-paise and rupees-to-text conversion and map each SDK's result, so it changes for two reasons. | Each adapter has one job: translate. `CheckoutService` only handles the checkout. |
+
 ## Key notes
 - **Real-world examples:** `java.util.Arrays.asList(...)` adapts an array to the `List` interface. `InputStreamReader` adapts a byte stream (`InputStream`) to a character reader (`Reader`). Payment, SMS and email gateways wrap many vendors behind one interface. Spring's `HandlerAdapter` lets the framework call many kinds of controllers in one way.
 - **Look-alike patterns:** Adapter changes an interface so things fit. Decorator keeps the interface and adds behavior. Facade makes a new, simpler interface for a whole subsystem. Proxy keeps the same interface and controls access.

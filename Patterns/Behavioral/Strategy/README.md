@@ -124,6 +124,15 @@ public class Order {
 - **Strategies share one interface**, so a strategy that needs different data than the others makes the interface awkward.
 - Do not confuse it with State: Strategy is chosen from outside and usually stays the same, while State changes by itself as the object moves between states.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | Every new shipping rule (like pickup) means editing the `switch` inside `Order.shippingCost()`, code that already works. | Write a new `PickupShipping` class. `Order` and the old strategies stay untouched. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `Order` holds the order data and also every shipping formula, so a change to express pricing means opening `Order`. | Each formula lives in its own class (`StandardShipping`, `ExpressShipping`, `FreeShipping`). `Order` only holds the weight and calls one. |
+| [Composition over Inheritance](../../../Principles/CompositionOverInheritance/) | The other way to vary the cost is subclasses like `ExpressOrder` and `FreeShippingOrder`. They are fixed when you write the code, and they multiply. | `Order` has a `ShippingStrategy` and can swap it at run time with `setShipping(...)`. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `Order` depends on the concrete formulas written inside it. | `Order` depends only on the `ShippingStrategy` interface. |
+
 ## Key notes
 - **The key line:** "the context has a strategy, and calls it instead of deciding itself".
 - **Look-alikes:** Strategy and State have the same shape. Strategy is picked by the client and the strategies do not know each other. In State, the states switch each other. Decorator wraps to add behavior, while Strategy replaces the behavior.

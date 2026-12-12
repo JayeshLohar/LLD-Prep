@@ -110,6 +110,14 @@ public void forEach(Consumer<String> action) {
 - **Less direct than an index.** Reaching the n-th item with an iterator means calling `next()` n times.
 - **Not thread-safe by default.** Two threads sharing one iterator can skip or repeat items.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `Playlist` has to store the songs and also hold the walking logic (the current position, what comes next). Or every client keeps its own index. | `Playlist` only stores songs. `PlaylistIterator` owns the position and the walk. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A new order (reverse, shuffle) means editing `Playlist`, or editing every loop in the clients. | You write a new iterator class and return it from `createIterator()`. `Playlist` and the client loops stay the same. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | The client loops over the playlist's inner list by index, so it depends on how the songs are stored. If the list becomes a tree, every loop breaks. | The client depends only on the `Iterator` interface (`hasNext()` and `next()`), not on the storage. |
+
 ## Key notes
 - **The key line:** "walk a collection through a separate object, without knowing how it is stored".
 - **Look-alikes:** Composite is often walked with an Iterator (for example a tree). Visitor also goes over items, but it adds an operation to each item, while Iterator only gives you the items. Factory Method is used inside `createIterator()`.

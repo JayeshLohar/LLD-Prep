@@ -126,6 +126,13 @@ ToIntFunction<Context> sum = ctx -> x.applyAsInt(ctx) + ten.applyAsInt(ctx);
 - **Rules that change the grammar** mean new classes, and a shared change touches many of them.
 - Use it only when the language is small and stable.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | One long method with a branch for each operator. A new operator (`*`) means editing that method. | A new rule is a new class, for example `MultiplyExpression`. The old classes stay the same. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | One method splits the text, checks each piece and calculates, all in one place. | Each rule is one small class with one job: `NumberExpression`, `AddExpression` and so on. |
+
 ## Key notes
 - **The key line:** "a sentence is a tree of objects, and each object knows how to evaluate itself".
 - **Look-alikes:** The tree is a Composite: terminals are the leaves and non-terminals are the branches. Visitor can add operations (print, check) to the tree without changing its classes. Interpreter gives the tree its meaning, but not a way to walk it from outside.

@@ -126,6 +126,14 @@ remote.press(turnOn);
 - **Stale receivers.** A saved command still points to its receiver. If the state changed in between, `undo()` may do the wrong thing.
 - Do not confuse it with Strategy: a Command is a request to do something once (it can be undone), while a Strategy is a way to do a job that you swap.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `RemoteControl` would know how every device works (turn the light on, start the fan) and also how to undo each action. | `RemoteControl` only runs commands and keeps a history. `Light` only does the work. Each command knows its own `execute()` and `undo()`. |
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | Each new device or action (a fan) adds a new branch inside `RemoteControl`. | Write `FanOnCommand` and `FanOffCommand`. `RemoteControl` does not change. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `RemoteControl` depends on the concrete `Light` and its methods. | `RemoteControl` depends only on the `Command` interface. |
+
 ## Key notes
 - **The key line:** "wrap a request in an object, so you can pass it, store it and undo it".
 - **Look-alikes:** Strategy swaps how a job is done, while Command is one request with a receiver. Memento saves state for undo, while Command saves the action. Both are often used together in editors.

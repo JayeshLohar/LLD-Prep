@@ -108,6 +108,13 @@ public interface Logger {
 - **Extra class** for every interface that needs one.
 - **Callers cannot tell** that they got a null object, unless you add a method like `isNull()` (which brings back the checks).
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Every log call in `OrderService` repeats `if (logger != null) logger.log(...)`. | `OrderService` calls `logger.log(...)` and the check is not written anywhere. |
+| [KISS](../../../Principles/DryKissYagni/KISS/) | The code is full of `if` branches that have nothing to do with ordering. | `OrderService` has one straight path with no branches for "no logger". |
+
 ## Key notes
 - **The key line:** "instead of null, pass an object that does nothing".
 - **Look-alikes:** Null Object is often a Strategy that does nothing. `Optional` also avoids `null`, but it makes the caller handle "empty", while a null object makes "empty" behave normally. A Proxy controls access, but a null object only stands in for nothing.

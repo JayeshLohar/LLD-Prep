@@ -122,6 +122,14 @@ public void update(Stock stock) {
 - **Surprise updates.** One change can trigger a chain of updates (an observer changes another subject), which is hard to follow.
 - **Not thread-safe by default.** Changing the list while looping over it throws `ConcurrentModificationException`. Use `CopyOnWriteArrayList` if observers can attach from other threads.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | `Stock.setPrice()` calls the phone app, the email service and the bot by hand. A new `DashboardWidget` means editing `Stock`. | Write the widget as a `PriceObserver` and `attach(...)` it. `Stock` does not change. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | `Stock` depends on the concrete `MobileApp`, `EmailAlert` and `TradingBot`. | `Stock` depends only on the `PriceObserver` interface. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `Stock` would hold the price and also know how to display it, email it and trade on it. | `Stock` holds the price and tells observers. Each observer owns its own reaction. |
+
 ## Key notes
 - **The key line:** "the subject keeps a list of observers and calls each one when it changes".
 - **Look-alikes:** Observer is one-to-many and the subject does not know what observers do. Mediator has many objects talking through one coordinator. Pub/Sub adds a broker between the two sides, so they do not know each other at all.

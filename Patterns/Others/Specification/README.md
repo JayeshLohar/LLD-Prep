@@ -121,6 +121,14 @@ public class AndSpecification<T> implements Specification<T> {
 - **Hard to debug combined rules.** With lambdas, you cannot easily see which part of a combined rule said no.
 - Do not confuse it with Strategy: Strategy swaps how a job is done, while a Specification answers yes or no and can be combined.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A new rule means editing the `if` in every page that filters products. | You write one new class, such as `OnSaleSpecification`, and combine it with the old rules. |
+| [DRY](../../../Principles/DryKissYagni/DRY/) | A rule like "in stock" is copied into several pages, and the copies can drift apart. | `InStockSpecification` is written once and reused everywhere. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | Each page mixes its own work with the rule logic. | Each specification class holds exactly one rule. |
+
 ## Key notes
 - **The key line:** "a business rule is an object, and rules combine with and, or and not".
 - **Look-alikes:** Composite is how `and`, `or` and `not` are built (type 2). Strategy swaps an algorithm, while Specification only returns a boolean. Chain Of Responsibility passes a request along handlers, while Specification combines checks into one answer. Java's `Predicate<T>` is a ready-made specification.

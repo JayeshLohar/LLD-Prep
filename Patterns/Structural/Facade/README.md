@@ -73,6 +73,16 @@ Result: null
 - **Hiding is not blocking.** The subsystem classes are still public, so a client can still skip the facade. That is fine, and often useful, but it means the facade is a convenience and not a wall.
 - **Hidden failures.** The example returns `null` when something fails. In real code, return a clear result or throw a clear exception, and undo the earlier steps (the example releases the stock).
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | Every client that places an order would also own the workflow: reserve stock, take payment, book shipping, notify, and give the stock back if payment fails. | `OrderFacade` owns the workflow. Clients only ask to place an order. |
+| [DRY](../../../Principles/DryKissYagni/DRY/) | The same four-step code with its undo step is copied into every screen or client, and a fix must be made in each copy. | The steps are written once in `OrderFacade.placeOrder()`. |
+| [KISS](../../../Principles/DryKissYagni/KISS/) | Each client must learn four services and the right order to call them. | Each client makes one call and gets a tracking id (or `null`). |
+
+A facade is a concrete class, so it does not by itself give you Dependency Inversion. Add an interface in front of it if clients should depend on an abstraction.
+
 ## Key notes
 - **Facade vs Adapter:** a facade makes a new, simpler interface for many classes. An adapter makes one existing interface match another.
 - **Other look-alikes:** Mediator (the objects talk to the mediator and to each other through it, so it is two-way) and Proxy (same interface as the real object, controls access).

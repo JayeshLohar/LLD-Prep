@@ -252,6 +252,13 @@ public class ShapeRegistry {
 - **Do not hand out the stored prototype.** The registry returns a copy each time. If it returned the original, one caller could change the template for everyone.
 - **Every new field must be added to the copy code.** It is easy to forget, and the bug is silent.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Every team calls `new Document(...)` and repeats the same setup of title, body, `Style` and tags. | The template is set up once in `DocumentRegistry`. Each team asks for a copy and changes only what is different. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | Code that only knows the `Prototype` interface cannot make a `Document`, because it cannot call `new Document()`. It has to name the concrete class. | Such code calls `copy()` on the `Prototype` and gets a new object without naming its class. |
+
 ## Key notes
 - **Real-world examples:** `Object.clone()` and `Cloneable` in Java, copy constructors such as `new ArrayList<>(other)` and `new HashMap<>(other)`, Spring's `prototype` bean scope (a new bean for each request), and "Duplicate" buttons in editors (duplicate a slide, a spreadsheet row or a shape).
 - **Prototype vs other creational patterns:** Factory Method and Abstract Factory create from nothing, using classes. Prototype creates from an existing object.

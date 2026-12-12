@@ -214,6 +214,14 @@ public class Address {
 - Do not use it when all fields are always set together. A builder adds code and no benefit.
 - Use a Factory instead when the question is "which class", not "which settings".
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | With one constructor per combination (title only, title and location, title and attendees and so on), adding `reminder` means a new overload or a changed signature. Every caller that uses the old signature has to be edited. | You add one `reminder(...)` method to `CalendarEvent.Builder`. Calls that do not use it stay the same. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | The rules for a valid event (the title is required, the end is after the start) end up in the constructor or are spread over the callers, mixed with the data. | The checks live in `build()`. `CalendarEvent` only holds the final data, and its constructor is private. |
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Each overloaded constructor repeats the same field assignments and defaults. | `Builder` sets each field in one method and creates the event in one place. |
+
 ## Key notes
 - **Real-world examples:** `StringBuilder`, `java.net.http.HttpRequest.newBuilder()`, `Stream.builder()`, `Locale.Builder`, Lombok `@Builder`, and the builders in libraries such as Protobuf and OkHttp.
 - **Not the same as a fluent interface:** method chaining is just how the builder is used. It is not the pattern itself.

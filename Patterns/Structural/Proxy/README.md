@@ -257,6 +257,14 @@ You can stack them, because each one has the same interface. For example: protec
 - Do not use it when you only need to add new behavior that the client sees (use Decorator), or only need to change the interface (use Adapter).
 - Do not use it when the real object is cheap, always needed and open to everyone. A proxy only adds a layer.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | To add the admin check, the cache and late creation, you would edit `RealReportService`, or repeat them in every caller. | `ReportServiceProxy` wraps the real service. `RealReportService` is not edited. |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `RealReportService` would build reports and also check who is asking and keep a cache, so it changes for three reasons. | The real service only builds reports. The proxy handles access, the cache and when to create the real one. |
+| [Dependency Inversion (DIP)](../../../Principles/Solid/DIP/) | The client would call `RealReportService` directly, so it depends on a concrete, slow-to-create class. | The client uses the `ReportService` interface and cannot tell whether it has the real service or the proxy. |
+
 ## Key notes
 - **Name the kind of proxy** you mean (virtual, protection, caching, remote). Interviewers like this.
 - **Know the look-alikes:** Proxy keeps the same interface and controls access. Decorator keeps the same interface and adds behavior. Adapter changes the interface. Facade makes a simpler interface for many classes.

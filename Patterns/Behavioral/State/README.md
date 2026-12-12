@@ -122,6 +122,14 @@ public class Order {
 - **Object churn.** The example creates a new state object on every move. Stateless states can be shared as single instances.
 - Do not confuse it with Strategy: Strategy is picked from outside and usually stays the same, while State changes by itself as the object moves on.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [Open/Closed (OCP)](../../../Principles/Solid/OCP/) | A new stage (like "returned") means editing all three methods, `pay()`, `ship()` and `cancel()`, because each one is a `switch` on the status. | Write `ReturnedState` and change only the state that leads to it (`ShippedState`). |
+| [Single Responsibility (SRP)](../../../Principles/Solid/SRP/) | `Order` holds the rules of every stage at once, so one class changes for many reasons. | Each stage has its own class (`NewState`, `PaidState`, `ShippedState`, `CancelledState`) with only that stage's rules. |
+| [DRY](../../../Principles/DryKissYagni/DRY/) | The same `switch (status)` is repeated in every action, and one forgotten branch is a bug. | The rule for "what is allowed in this stage" lives in one place, the state class. |
+
 ## Key notes
 - **The key line:** "the object holds its current state, and the state decides what each action does".
 - **Look-alikes:** State and Strategy have the same shape. In Strategy the client picks the algorithm and the strategies do not know each other. In State the states switch each other and the client does not choose.

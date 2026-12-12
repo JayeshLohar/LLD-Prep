@@ -173,6 +173,14 @@ Java already shares small `Integer` values and equal string literals. This is al
 - Do not use it when memory is not a real problem. Measure first.
 - The program must not need to tell the shared objects apart by identity.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Every `Tree` would store its own name, colour and texture, so the same data is repeated 10,004 times in memory. | The shared data is stored once in a `TreeType`. Each `Tree` keeps only its position and a link. |
+
+Flyweight is mainly a memory pattern. No SOLID principle breaks in a clear way without it, so the DRY row is a loose fit: it is about repeated data, not repeated code.
+
 ## Key notes
 - **Two key words:** **intrinsic** state is shared and stored in the flyweight. **Extrinsic** state is unique and is stored in the context or passed in.
 - **The factory guarantees sharing.** The flyweight must be immutable, and the client should never call `new TreeType(...)` itself.

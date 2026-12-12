@@ -293,6 +293,14 @@ An `enum` Singleton needs none of this, which is why many people prefer it.
 - Do not use it when you need different instances in tests or in different modules.
 - Do not use it for an object that holds changing state that many threads update. It becomes a shared bottleneck.
 
+## Design principles: what breaks without it
+
+| Principle | Without the pattern | With the pattern |
+|---|---|---|
+| [DRY](../../../Principles/DryKissYagni/DRY/) | Each class makes its own `AppConfig`, so the same setting is held in many copies, and one can say "prod" while another still says "dev". | There is one `AppConfig`. Every class calls `getInstance()` and sees the same value. |
+
+Singleton is the weakest fit for the SOLID principles, and it also bends two of them. `AppConfig` both holds the settings and controls its own creation, which strains SRP. A global `getInstance()` hides what a class needs, so it works against DIP, and it makes tests harder (see Limitations). Its real value is the rule "exactly one instance". Many teams get the same result with [Dependency Injection](../../Others/DependencyInjection/) and a single object created at start-up.
+
 ## Key notes
 - **Real-world examples:** `java.lang.Runtime.getRuntime()`, logger factories, app-wide config objects, connection pool managers and caches. Spring beans are singletons by default, but the container controls them, not a static field.
 - **In an interview:** know the ways to write it: eager, lazy with `synchronized`, double-checked locking (needs `volatile`), the holder class (Bill Pugh), and `enum`.
