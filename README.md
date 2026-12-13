@@ -108,19 +108,19 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 ## LLD Problems
 
-46 classic problems in 7 categories, with the patterns each one uses.
+46 classic problems in 7 categories. The patterns of a problem are added to its row after the problem is implemented.
 
 <details>
 <summary><b>Games and Basics</b> (6 problems)</summary>
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 01 | [Tic-Tac-Toe (N×N)](Problems/GamesAndBasics/TicTacToe/) | Easy | [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/) |
-| 02 | [Snake and Ladder](Problems/GamesAndBasics/SnakeAndLadder/) | Easy | [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/) |
-| 03 | [Chess](Problems/GamesAndBasics/Chess/) | Easy | [Factory Method](Patterns/Creational/FactoryMethod/), [Strategy](Patterns/Behavioral/Strategy/), [Command](Patterns/Behavioral/Command/) |
-| 04 | [Parking Lot](Problems/GamesAndBasics/ParkingLot/) | Easy | [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/), [Singleton](Patterns/Creational/Singleton/), [Observer](Patterns/Behavioral/Observer/) |
-| 05 | [Library Management](Problems/GamesAndBasics/LibraryManagement/) | Easy | [Repository](Patterns/Others/Repository/), [Observer](Patterns/Behavioral/Observer/), [Strategy](Patterns/Behavioral/Strategy/) |
-| 06 | [Cricbuzz / Cricket Scoreboard](Problems/GamesAndBasics/CricbuzzScoreboard/) | Easy | [Observer](Patterns/Behavioral/Observer/), [Strategy](Patterns/Behavioral/Strategy/) |
+| 01 | [Tic-Tac-Toe (N×N)](Problems/GamesAndBasics/TicTacToe/) | Easy | - |
+| 02 | [Snake and Ladder](Problems/GamesAndBasics/SnakeAndLadder/) | Easy | - |
+| 03 | [Chess](Problems/GamesAndBasics/Chess/) | Easy | - |
+| 04 | [Parking Lot](Problems/GamesAndBasics/ParkingLot/) | Easy | - |
+| 05 | [Library Management](Problems/GamesAndBasics/LibraryManagement/) | Easy | - |
+| 06 | [Cricbuzz / Cricket Scoreboard](Problems/GamesAndBasics/CricbuzzScoreboard/) | Easy | - |
 
 </details>
 
@@ -129,9 +129,9 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 07 | [Vending Machine](Problems/StateMachines/VendingMachine/) | Easy | [State](Patterns/Behavioral/State/), [Singleton](Patterns/Creational/Singleton/) |
-| 08 | [ATM](Problems/StateMachines/Atm/) | Easy | [State](Patterns/Behavioral/State/), [Chain Of Responsibility](Patterns/Behavioral/ChainOfResponsibility/) |
-| 09 | [Elevator System](Problems/StateMachines/ElevatorSystem/) | Easy | [State](Patterns/Behavioral/State/), [Strategy](Patterns/Behavioral/Strategy/), [Observer](Patterns/Behavioral/Observer/) |
+| 07 | [Vending Machine](Problems/StateMachines/VendingMachine/) | Easy | - |
+| 08 | [ATM](Problems/StateMachines/Atm/) | Easy | - |
+| 09 | [Elevator System](Problems/StateMachines/ElevatorSystem/) | Easy | - |
 
 </details>
 
@@ -140,18 +140,18 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 10 | [LRU Cache](Problems/BackendInfra/LruCache/) | Medium | [Strategy](Patterns/Behavioral/Strategy/) |
-| 11 | [In-memory Key-Value Store](Problems/BackendInfra/KeyValueStore/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Command](Patterns/Behavioral/Command/), [Memento](Patterns/Behavioral/Memento/) |
-| 12 | [Rate Limiter](Problems/BackendInfra/RateLimiter/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/) |
-| 13 | [Logger Framework](Problems/BackendInfra/LoggerFramework/) | Medium | [Singleton](Patterns/Creational/Singleton/), [Chain Of Responsibility](Patterns/Behavioral/ChainOfResponsibility/), [Strategy](Patterns/Behavioral/Strategy/) |
-| 14 | [Pub-Sub / Message Queue](Problems/BackendInfra/PubSubMessageQueue/) | Medium | [Observer](Patterns/Behavioral/Observer/), [Mediator](Patterns/Behavioral/Mediator/) |
-| 15 | [Task Scheduler](Problems/BackendInfra/TaskScheduler/) | Medium | [Command](Patterns/Behavioral/Command/), [Strategy](Patterns/Behavioral/Strategy/), [Producer-Consumer](Patterns/Others/ProducerConsumer/) |
-| 16 | [Notification System](Problems/BackendInfra/NotificationSystem/) | Medium | [Observer](Patterns/Behavioral/Observer/), [Factory Method](Patterns/Creational/FactoryMethod/), [Strategy](Patterns/Behavioral/Strategy/), [Decorator](Patterns/Structural/Decorator/) |
-| 17 | [In-memory File System](Problems/BackendInfra/InMemoryFileSystem/) | Medium | [Composite](Patterns/Structural/Composite/), [Iterator](Patterns/Behavioral/Iterator/) |
-| 18 | [Text Editor (Undo/Redo)](Problems/BackendInfra/TextEditorUndoRedo/) | Medium | [Command](Patterns/Behavioral/Command/), [Memento](Patterns/Behavioral/Memento/) |
-| 19 | [Spreadsheet (Excel)](Problems/BackendInfra/Spreadsheet/) | Hard | [Observer](Patterns/Behavioral/Observer/), [Interpreter](Patterns/Behavioral/Interpreter/), [Composite](Patterns/Structural/Composite/) |
-| 20 | [URL Shortener](Problems/BackendInfra/UrlShortener/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/) |
-| 21 | [Load Balancer](Problems/BackendInfra/LoadBalancer/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Proxy](Patterns/Structural/Proxy/) |
+| 10 | [LRU Cache](Problems/BackendInfra/LruCache/) | Medium | - |
+| 11 | [In-memory Key-Value Store](Problems/BackendInfra/KeyValueStore/) | Medium | - |
+| 12 | [Rate Limiter](Problems/BackendInfra/RateLimiter/) | Medium | - |
+| 13 | [Logger Framework](Problems/BackendInfra/LoggerFramework/) | Medium | - |
+| 14 | [Pub-Sub / Message Queue](Problems/BackendInfra/PubSubMessageQueue/) | Medium | - |
+| 15 | [Task Scheduler](Problems/BackendInfra/TaskScheduler/) | Medium | - |
+| 16 | [Notification System](Problems/BackendInfra/NotificationSystem/) | Medium | - |
+| 17 | [In-memory File System](Problems/BackendInfra/InMemoryFileSystem/) | Medium | - |
+| 18 | [Text Editor (Undo/Redo)](Problems/BackendInfra/TextEditorUndoRedo/) | Medium | - |
+| 19 | [Spreadsheet (Excel)](Problems/BackendInfra/Spreadsheet/) | Hard | - |
+| 20 | [URL Shortener](Problems/BackendInfra/UrlShortener/) | Medium | - |
+| 21 | [Load Balancer](Problems/BackendInfra/LoadBalancer/) | Medium | - |
 
 </details>
 
@@ -160,20 +160,20 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 22 | [Splitwise](Problems/BusinessDomains/Splitwise/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/), [Observer](Patterns/Behavioral/Observer/) |
-| 23 | [BookMyShow](Problems/BusinessDomains/Bookmyshow/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Observer](Patterns/Behavioral/Observer/), [Singleton](Patterns/Creational/Singleton/) |
-| 24 | [Hotel Booking](Problems/BusinessDomains/HotelBooking/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Repository](Patterns/Others/Repository/) |
-| 25 | [Meeting Room Scheduler](Problems/BusinessDomains/MeetingRoomScheduler/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Observer](Patterns/Behavioral/Observer/) |
-| 26 | [Calendar (Google Calendar)](Problems/BusinessDomains/Calendar/) | Medium | [Observer](Patterns/Behavioral/Observer/), [Builder](Patterns/Creational/Builder/), [Iterator](Patterns/Behavioral/Iterator/) |
-| 27 | [Uber / Ola](Problems/BusinessDomains/UberRideSharing/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Observer](Patterns/Behavioral/Observer/), [State](Patterns/Behavioral/State/) |
-| 28 | [Food Delivery (Swiggy)](Problems/BusinessDomains/FoodDelivery/) | Medium | [State](Patterns/Behavioral/State/), [Observer](Patterns/Behavioral/Observer/), [Strategy](Patterns/Behavioral/Strategy/) |
-| 29 | [Shopping Cart + Order Management](Problems/BusinessDomains/ShoppingCartOrderMgmt/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Observer](Patterns/Behavioral/Observer/), [Facade](Patterns/Structural/Facade/) |
-| 30 | [Coupon / Discount Engine](Problems/BusinessDomains/CouponDiscountEngine/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Chain Of Responsibility](Patterns/Behavioral/ChainOfResponsibility/), [Specification](Patterns/Others/Specification/), [Decorator](Patterns/Structural/Decorator/) |
-| 31 | [Payment Gateway](Problems/BusinessDomains/PaymentGateway/) | Medium | [Adapter](Patterns/Structural/Adapter/), [Strategy](Patterns/Behavioral/Strategy/), [Factory Method](Patterns/Creational/FactoryMethod/), [State](Patterns/Behavioral/State/) |
-| 32 | [Digital Wallet](Problems/BusinessDomains/DigitalWallet/) | Medium | [Command](Patterns/Behavioral/Command/), [Observer](Patterns/Behavioral/Observer/), [State](Patterns/Behavioral/State/) |
-| 33 | [Stock Exchange / Order Matching](Problems/BusinessDomains/StockExchangeOrderMatching/) | Hard | [Strategy](Patterns/Behavioral/Strategy/), [Observer](Patterns/Behavioral/Observer/), [Command](Patterns/Behavioral/Command/) |
-| 34 | [Amazon Locker](Problems/BusinessDomains/AmazonLocker/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [State](Patterns/Behavioral/State/) |
-| 35 | [Subscription System](Problems/BusinessDomains/SubscriptionSystem/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [State](Patterns/Behavioral/State/), [Observer](Patterns/Behavioral/Observer/) |
+| 22 | [Splitwise](Problems/BusinessDomains/Splitwise/) | Medium | - |
+| 23 | [BookMyShow](Problems/BusinessDomains/Bookmyshow/) | Medium | - |
+| 24 | [Hotel Booking](Problems/BusinessDomains/HotelBooking/) | Medium | - |
+| 25 | [Meeting Room Scheduler](Problems/BusinessDomains/MeetingRoomScheduler/) | Medium | - |
+| 26 | [Calendar (Google Calendar)](Problems/BusinessDomains/Calendar/) | Medium | - |
+| 27 | [Uber / Ola](Problems/BusinessDomains/UberRideSharing/) | Medium | - |
+| 28 | [Food Delivery (Swiggy)](Problems/BusinessDomains/FoodDelivery/) | Medium | - |
+| 29 | [Shopping Cart + Order Management](Problems/BusinessDomains/ShoppingCartOrderMgmt/) | Medium | - |
+| 30 | [Coupon / Discount Engine](Problems/BusinessDomains/CouponDiscountEngine/) | Medium | - |
+| 31 | [Payment Gateway](Problems/BusinessDomains/PaymentGateway/) | Medium | - |
+| 32 | [Digital Wallet](Problems/BusinessDomains/DigitalWallet/) | Medium | - |
+| 33 | [Stock Exchange / Order Matching](Problems/BusinessDomains/StockExchangeOrderMatching/) | Hard | - |
+| 34 | [Amazon Locker](Problems/BusinessDomains/AmazonLocker/) | Medium | - |
+| 35 | [Subscription System](Problems/BusinessDomains/SubscriptionSystem/) | Medium | - |
 
 </details>
 
@@ -182,12 +182,12 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 36 | [Twitter / News Feed](Problems/SocialAndContent/TwitterNewsFeed/) | Medium | [Observer](Patterns/Behavioral/Observer/), [Strategy](Patterns/Behavioral/Strategy/) |
-| 37 | [Chat Application (WhatsApp)](Problems/SocialAndContent/ChatApplication/) | Medium | [Observer](Patterns/Behavioral/Observer/), [Mediator](Patterns/Behavioral/Mediator/) |
-| 38 | [Stack Overflow](Problems/SocialAndContent/StackOverflow/) | Medium | [Observer](Patterns/Behavioral/Observer/), [Composite](Patterns/Structural/Composite/), [Strategy](Patterns/Behavioral/Strategy/) |
-| 39 | [Music Player (Spotify)](Problems/SocialAndContent/MusicPlayer/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Iterator](Patterns/Behavioral/Iterator/), [Command](Patterns/Behavioral/Command/), [Singleton](Patterns/Creational/Singleton/) |
-| 40 | [Jira / Task Management](Problems/SocialAndContent/JiraTaskManagement/) | Medium | [State](Patterns/Behavioral/State/), [Observer](Patterns/Behavioral/Observer/), [Builder](Patterns/Creational/Builder/) |
-| 41 | [Online Judge (LeetCode)](Problems/SocialAndContent/OnlineJudge/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Command](Patterns/Behavioral/Command/), [Producer-Consumer](Patterns/Others/ProducerConsumer/) |
+| 36 | [Twitter / News Feed](Problems/SocialAndContent/TwitterNewsFeed/) | Medium | - |
+| 37 | [Chat Application (WhatsApp)](Problems/SocialAndContent/ChatApplication/) | Medium | - |
+| 38 | [Stack Overflow](Problems/SocialAndContent/StackOverflow/) | Medium | - |
+| 39 | [Music Player (Spotify)](Problems/SocialAndContent/MusicPlayer/) | Medium | - |
+| 40 | [Jira / Task Management](Problems/SocialAndContent/JiraTaskManagement/) | Medium | - |
+| 41 | [Online Judge (LeetCode)](Problems/SocialAndContent/OnlineJudge/) | Medium | - |
 
 </details>
 
@@ -196,7 +196,7 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 42 | [Auth + RBAC System](Problems/Security/AuthRbacSystem/) | Medium | [Strategy](Patterns/Behavioral/Strategy/), [Proxy](Patterns/Structural/Proxy/), [Chain Of Responsibility](Patterns/Behavioral/ChainOfResponsibility/), [Singleton](Patterns/Creational/Singleton/) |
+| 42 | [Auth + RBAC System](Problems/Security/AuthRbacSystem/) | Medium | - |
 
 </details>
 
@@ -205,10 +205,10 @@ Not sure what an arrow in a diagram means? See [How to read the UML arrows](UmlA
 
 | # | Problem | Difficulty | Patterns used |
 |---|---|---|---|
-| 43 | [Producer–Consumer / Blocking Queue](Problems/Concurrency/ProducerConsumer/) | Hard | [Producer-Consumer](Patterns/Others/ProducerConsumer/) |
-| 44 | [Thread-safe Cache](Problems/Concurrency/ThreadSafeCache/) | Hard | [Proxy](Patterns/Structural/Proxy/), [Decorator](Patterns/Structural/Decorator/) |
-| 45 | [Thread Pool / Task Executor](Problems/Concurrency/ThreadPoolExecutor/) | Hard | [Object Pool](Patterns/Others/ObjectPool/), [Command](Patterns/Behavioral/Command/), [Producer-Consumer](Patterns/Others/ProducerConsumer/) |
-| 46 | [Multithreaded Web Crawler](Problems/Concurrency/MultithreadedWebCrawler/) | Hard | [Producer-Consumer](Patterns/Others/ProducerConsumer/), [Strategy](Patterns/Behavioral/Strategy/) |
+| 43 | [Producer–Consumer / Blocking Queue](Problems/Concurrency/ProducerConsumer/) | Hard | - |
+| 44 | [Thread-safe Cache](Problems/Concurrency/ThreadSafeCache/) | Hard | - |
+| 45 | [Thread Pool / Task Executor](Problems/Concurrency/ThreadPoolExecutor/) | Hard | - |
+| 46 | [Multithreaded Web Crawler](Problems/Concurrency/MultithreadedWebCrawler/) | Hard | - |
 
 </details>
 
@@ -244,6 +244,13 @@ LLD/
 **Prerequisite:** a JDK, Java 11 or newer.
 
 Run a pattern example from its `Example` folder:
+
+```
+javac *.java
+java Main
+```
+
+Run a problem solution from its `Solution` folder, the same way:
 
 ```
 javac *.java

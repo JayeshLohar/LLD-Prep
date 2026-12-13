@@ -82,5 +82,6 @@ public class EmailService {
 | `+` | public |
 | `-` | private |
 | `#` | protected |
+| `~` | package-private (visible to the classes in the same package) |
 | A label on an arrow (for example `creates`) | A short note on what the link means |
 | Colours | Only a help for reading, such as blue for creators and green for products. They have no UML meaning. |
